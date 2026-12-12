@@ -1,19 +1,14 @@
 import { test, expect } from "@playwright/test";
 
 /**
- * SearchOverlay is mounted inside the `hidden md:flex` desktop nav in
- * NavClient.tsx, and the mobile menu has no search entry — so neither the
- * trigger button nor the ⌘K shortcut exists below the md breakpoint. These
- * specs are therefore desktop-only until search is reachable on mobile.
+ * Regression coverage for issue #26: SearchOverlay used to mount only inside
+ * the `hidden md:flex` desktop nav, so search was unreachable on mobile.
+ * It now mounts once outside that nav, and these specs run on both the
+ * desktop and mobile projects.
  */
 const SEARCH_PLACEHOLDER = /Search posts, projects and reviews/i;
 
 test.describe("Search overlay", () => {
-  test.skip(
-    ({ isMobile }) => !!isMobile,
-    "Search is not reachable on mobile viewports — SearchOverlay only renders in the desktop nav"
-  );
-
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
   });

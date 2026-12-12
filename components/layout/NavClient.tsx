@@ -69,7 +69,6 @@ export default function NavClient({ session }: NavClientProps) {
           >
             Contact
           </Link>
-          <SearchOverlay />
           <ThemeToggle />
 
           {/* Auth controls */}
@@ -112,16 +111,21 @@ export default function NavClient({ session }: NavClientProps) {
           )}
         </nav>
 
-        {/* Mobile Controls */}
-        <div className="flex items-center gap-2 md:hidden">
-          <ThemeToggle />
-          <button
-            onClick={() => setMobileOpen((v) => !v)}
-            className="w-9 h-9 flex items-center justify-center rounded-[--radius-md] hover:bg-[--background-secondary] text-[--foreground]"
-            aria-label="Toggle menu"
-          >
-            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+        {/* Search + mobile controls. SearchOverlay mounts once, outside the
+            desktop-only nav, so the trigger and the Cmd/Ctrl+K shortcut work
+            at every breakpoint (issue #26). */}
+        <div className="flex items-center gap-2">
+          <SearchOverlay />
+          <div className="flex items-center gap-2 md:hidden">
+            <ThemeToggle />
+            <button
+              onClick={() => setMobileOpen((v) => !v)}
+              className="w-9 h-9 flex items-center justify-center rounded-[--radius-md] hover:bg-[--background-secondary] text-[--foreground]"
+              aria-label="Toggle menu"
+            >
+              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
         </div>
       </div>
 
